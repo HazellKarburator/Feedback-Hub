@@ -1,0 +1,1196 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Course Feedback Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --bg-accent: #eef2ff;
+      --surface: #ffffff;
+      --surface-muted: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --primary-ring: rgba(37, 99, 235, 0.18);
+      --star-active: #f59e0b;
+      --star-empty: #cbd5e1;
+      --good-bg: #ecfdf5;
+      --good-text: #047857;
+      --good-border: #a7f3d0;
+      --mid-bg: #fffbeb;
+      --mid-text: #b45309;
+      --mid-border: #fde68a;
+      --low-bg: #fef2f2;
+      --low-text: #b91c1c;
+      --low-border: #fecaca;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 6px 20px -8px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(900px 420px at 12% -6%, rgba(59, 130, 246, 0.10), transparent 60%),
+        radial-gradient(760px 360px at 90% -4%, rgba(99, 102, 241, 0.09), transparent 55%),
+        var(--bg);
+      line-height: 1.5;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 20px 48px;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      color: #ffffff;
+      background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+      box-shadow: 0 8px 18px -6px rgba(37, 99, 235, 0.45);
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      color: var(--text);
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .header-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.16);
+    }
+
+    /* Summary Cards */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+    }
+
+    .stat-card {
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .stat-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.01em;
+    }
+
+    .stat-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: var(--primary-soft);
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .stat-icon--amber {
+      background: #fffbeb;
+      color: #d97706;
+    }
+
+    .stat-value-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .stat-value {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+    }
+
+    .stat-suffix {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .stat-caption {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+
+    .avg-stars {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      margin-top: 2px;
+    }
+
+    .avg-stars svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    /* Rating Distribution */
+    .dist-card {
+      padding: 18px 22px;
+    }
+
+    .dist-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .dist-row {
+      display: grid;
+      grid-template-columns: 28px 1fr 28px;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.78rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .dist-star {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .dist-star svg {
+      width: 12px;
+      height: 12px;
+      color: var(--star-active);
+    }
+
+    .dist-track {
+      height: 7px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      overflow: hidden;
+    }
+
+    .dist-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #fbbf24 0%, #f59e0b 100%);
+      transition: width 0.35s ease;
+    }
+
+    .dist-count {
+      text-align: right;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* Main Workspace Grid */
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(320px, 390px) minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    /* Form Card */
+    .form-card {
+      padding: 24px;
+      position: sticky;
+      top: 20px;
+    }
+
+    .section-head {
+      margin-bottom: 18px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 1.12rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--text);
+    }
+
+    .section-head p {
+      margin: 4px 0 0;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .field {
+      margin-bottom: 16px;
+    }
+
+    .field-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .optional-tag {
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+
+    input[type="text"],
+    input[type="search"],
+    textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--text);
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 13px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    }
+
+    input[type="text"]::placeholder,
+    input[type="search"]::placeholder,
+    textarea::placeholder {
+      color: #94a3b8;
+    }
+
+    input[type="text"]:hover,
+    input[type="search"]:hover,
+    textarea:hover {
+      border-color: var(--border-strong);
+    }
+
+    input[type="text"]:focus,
+    input[type="search"]:focus,
+    textarea:focus {
+      outline: none;
+      background: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px var(--primary-ring);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 104px;
+      line-height: 1.55;
+    }
+
+    /* Interactive Star Rating */
+    .rating-picker {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 13px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+
+    .star-group {
+      display: inline-flex;
+      flex-direction: row-reverse;
+      gap: 4px;
+    }
+
+    .star-group input {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+      pointer-events: none;
+    }
+
+    .star-group label {
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      color: var(--star-empty);
+      transition: transform 0.12s ease, color 0.12s ease;
+      padding: 2px;
+      border-radius: 6px;
+    }
+
+    .star-group label svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .star-group label:hover,
+    .star-group label:hover ~ label,
+    .star-group input:checked ~ label {
+      color: var(--star-active);
+    }
+
+    .star-group label:hover {
+      transform: scale(1.12);
+    }
+
+    .star-group input:focus-visible + label {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .rating-label-text {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .submit-btn {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 4px;
+      padding: 12px 18px;
+      border: none;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 8px 16px -6px rgba(37, 99, 235, 0.45);
+      transition: transform 0.12s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 20px -8px rgba(37, 99, 235, 0.55);
+    }
+
+    .submit-btn:active {
+      transform: translateY(0);
+    }
+
+    .submit-btn:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 4px var(--primary-ring), 0 8px 16px -6px rgba(37, 99, 235, 0.45);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.7;
+      cursor: wait;
+      transform: none;
+    }
+
+    /* Feedback Feed */
+    .feed-card {
+      padding: 24px;
+    }
+
+    .feed-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .feed-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .feed-title-wrap h2 {
+      margin: 0;
+      font-size: 1.12rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .count-badge {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      border: 1px solid #dbeafe;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .search-wrap {
+      position: relative;
+    }
+
+    .search-wrap svg {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      color: #94a3b8;
+      pointer-events: none;
+    }
+
+    .search-wrap input[type="search"] {
+      padding-left: 38px;
+      padding-top: 9px;
+      padding-bottom: 9px;
+      font-size: 0.88rem;
+    }
+
+    .filter-chips {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .chip:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-muted);
+    }
+
+    .chip.is-active {
+      background: var(--text);
+      color: #ffffff;
+      border-color: var(--text);
+    }
+
+    .chip:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    /* Feedback Item Card */
+    .feedback-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .feedback-item {
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .feedback-item:hover {
+      border-color: var(--border-strong);
+      box-shadow: 0 4px 12px -6px rgba(15, 23, 42, 0.08);
+    }
+
+    .feedback-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .feedback-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+
+    .course-name {
+      margin: 0;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    .note-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.74rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 999px;
+      max-width: 100%;
+    }
+
+    .rating-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      flex-shrink: 0;
+      border: 1px solid transparent;
+    }
+
+    .rating-badge svg {
+      width: 13px;
+      height: 13px;
+    }
+
+    .rating-badge--good {
+      background: var(--good-bg);
+      color: var(--good-text);
+      border-color: var(--good-border);
+    }
+
+    .rating-badge--mid {
+      background: var(--mid-bg);
+      color: var(--mid-text);
+      border-color: var(--mid-border);
+    }
+
+    .rating-badge--low {
+      background: var(--low-bg);
+      color: var(--low-text);
+      border-color: var(--low-border);
+    }
+
+    .feedback-comment {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      white-space: pre-line;
+      word-break: break-word;
+    }
+
+    .feedback-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed #edf2f7;
+    }
+
+    .feedback-time {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .feedback-time svg {
+      width: 13px;
+      height: 13px;
+    }
+
+    .mini-stars {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .mini-stars svg {
+      width: 13px;
+      height: 13px;
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 44px 20px;
+      border-radius: var(--radius-md);
+      background: var(--surface-muted);
+      border: 1px dashed var(--border-strong);
+    }
+
+    .empty-icon {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 12px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .empty-state h3 {
+      margin: 0;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .empty-state p {
+      margin: 4px 0 0;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 32px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Responsive */
+    @media (max-width: 920px) {
+      .summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .dist-card {
+        grid-column: span 2;
+      }
+
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+
+      .form-card {
+        position: static;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .container {
+        padding: 20px 14px 36px;
+      }
+
+      .summary-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .dist-card {
+        grid-column: span 1;
+      }
+
+      .brand h1 {
+        font-size: 1.28rem;
+      }
+
+      .form-card,
+      .feed-card {
+        padding: 18px;
+      }
+
+      .rating-picker {
+        flex-wrap: wrap;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            <path d="M8 10h8"></path>
+            <path d="M8 14h4"></path>
+          </svg>
+        </div>
+        <div>
+          <h1>Course Feedback Hub</h1>
+          <p>Masukan mahasiswa untuk evaluasi dan peningkatan kualitas mata kuliah</p>
+        </div>
+      </div>
+      <div class="header-pill">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>Evaluasi Perkuliahan</span>
+      </div>
+    </header>
+
+    {% set avg_val = summary.avg_rating|float %}
+    {% set total_val = summary.total_count|int %}
+
+    <section class="summary-grid" aria-label="Ringkasan penilaian">
+      <div class="card stat-card">
+        <div class="stat-header">
+          <span class="stat-label">Total Feedback</span>
+          <div class="stat-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+          </div>
+        </div>
+        <div class="stat-value-row">
+          <span class="stat-value">{{ total_val }}</span>
+          <span class="stat-suffix">ulasan</span>
+        </div>
+        <p class="stat-caption">
+          {% if total_val > 0 %}
+            Terkumpul dari berbagai mata kuliah
+          {% else %}
+            Menunggu masukan pertama
+          {% endif %}
+        </p>
+      </div>
+
+      <div class="card stat-card">
+        <div class="stat-header">
+          <span class="stat-label">Rata-rata Rating</span>
+          <div class="stat-icon stat-icon--amber" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+          </div>
+        </div>
+        <div class="stat-value-row">
+          <span class="stat-value">{{ '%.2f'|format(avg_val) if total_val > 0 else '0.00' }}</span>
+          <span class="stat-suffix">/ 5.00</span>
+        </div>
+        <div class="avg-stars" aria-label="Rata-rata {{ '%.2f'|format(avg_val) }} dari 5 bintang">
+          {% set rounded_avg = (avg_val + 0.5)|int if total_val > 0 else 0 %}
+          {% for i in range(1, 6) %}
+            <svg viewBox="0 0 24 24" fill="{{ '#f59e0b' if i <= rounded_avg else '#e2e8f0' }}" aria-hidden="true">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="card dist-card">
+        <div class="stat-label">Distribusi Penilaian</div>
+        <div class="dist-list">
+          {% for star in [5, 4, 3, 2, 1] %}
+            {% set star_count = items|selectattr('rating', 'equalto', star)|list|length %}
+            {% set pct = (star_count * 100 / total_val) if total_val > 0 else 0 %}
+            <div class="dist-row">
+              <span class="dist-star">
+                {{ star }}
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                </svg>
+              </span>
+              <div class="dist-track" aria-hidden="true">
+                <div class="dist-fill" style="width: {{ '%.1f'|format(pct) }}%;"></div>
+              </div>
+              <span class="dist-count">{{ star_count }}</span>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <main class="workspace">
+      <section class="card form-card" aria-labelledby="form-heading">
+        <div class="section-head">
+          <h2 id="form-heading">Kirim Feedback</h2>
+          <p>Bagikan pengalaman belajarmu secara singkat dan konstruktif.</p>
+        </div>
+
+        <form method="post" id="feedback-form">
+          <div class="field">
+            <label class="field-label" for="course_name">Mata Kuliah</label>
+            <input
+              id="course_name"
+              type="text"
+              name="course_name"
+              maxlength="120"
+              required
+              placeholder="Contoh: Komputasi Awan"
+            >
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="student_note">
+              <span>Catatan Mahasiswa / NIM</span>
+              <span class="optional-tag">Opsional</span>
+            </label>
+            <input
+              id="student_note"
+              type="text"
+              name="student_note"
+              maxlength="120"
+              placeholder="Contoh: Angkatan 2023"
+            >
+          </div>
+
+          <div class="field">
+            <span class="field-label" id="rating-label">Rating Penilaian</span>
+            <div class="rating-picker" role="radiogroup" aria-labelledby="rating-label">
+              <div class="star-group">
+                {% for star in [5, 4, 3, 2, 1] %}
+                  <input
+                    id="rating-{{ star }}"
+                    type="radio"
+                    name="rating"
+                    value="{{ star }}"
+                    {% if star == 5 %}checked{% endif %}
+                  >
+                  <label for="rating-{{ star }}" title="{{ star }} bintang" aria-label="{{ star }} bintang">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                    </svg>
+                  </label>
+                {% endfor %}
+              </div>
+              <span class="rating-label-text" id="rating-text">5 · Sangat Baik</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="comment">Komentar</label>
+            <textarea
+              id="comment"
+              name="comment"
+              rows="4"
+              required
+              placeholder="Tulis masukan untuk mata kuliah, materi, atau metode pengajaran..."
+            ></textarea>
+          </div>
+
+          <button class="submit-btn" type="submit" id="submit-btn">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="22" y1="2" x2="11" y2="13"></line>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+            <span id="submit-text">Simpan Feedback</span>
+          </button>
+        </form>
+      </section>
+
+      <section class="card feed-card" aria-labelledby="feed-heading">
+        <div class="feed-header">
+          <div class="feed-title-wrap">
+            <h2 id="feed-heading">Daftar Feedback</h2>
+            <span class="count-badge" id="visible-count">{{ items|length }}</span>
+          </div>
+        </div>
+
+        {% if items %}
+          <div class="toolbar">
+            <div class="search-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input
+                id="search-input"
+                type="search"
+                placeholder="Cari mata kuliah, catatan, atau komentar..."
+                aria-label="Cari feedback"
+              >
+            </div>
+            <div class="filter-chips" role="group" aria-label="Filter berdasarkan rating">
+              <button type="button" class="chip is-active" data-filter="all">Semua</button>
+              <button type="button" class="chip" data-filter="5">5 ★</button>
+              <button type="button" class="chip" data-filter="4">4 ★</button>
+              <button type="button" class="chip" data-filter="3">3 ★</button>
+              <button type="button" class="chip" data-filter="low">≤ 2 ★</button>
+            </div>
+          </div>
+
+          <div class="feedback-list" id="feedback-list">
+            {% for item in items %}
+              {% set badge_mod = 'good' if item.rating >= 4 else ('mid' if item.rating == 3 else 'low') %}
+              <article
+                class="feedback-item"
+                data-rating="{{ item.rating }}"
+                data-search="{{ (item.course_name ~ ' ' ~ (item.student_note or '') ~ ' ' ~ item.comment)|lower }}"
+              >
+                <div class="feedback-top">
+                  <div class="feedback-meta">
+                    <h3 class="course-name">{{ item.course_name }}</h3>
+                    {% if item.student_note %}
+                      <span class="note-pill">{{ item.student_note }}</span>
+                    {% endif %}
+                  </div>
+                  <span class="rating-badge rating-badge--{{ badge_mod }}">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                    </svg>
+                    {{ item.rating }}/5
+                  </span>
+                </div>
+
+                <p class="feedback-comment">{{ item.comment }}</p>
+
+                <div class="feedback-footer">
+                  <span class="feedback-time">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                    {% if item.created_at %}
+                      {% if item.created_at is not string and item.created_at.strftime is defined %}
+                        {{ item.created_at.strftime('%d %b %Y · %H:%M') }}
+                      {% else %}
+                        {{ item.created_at }}
+                      {% endif %}
+                    {% else %}
+                      -
+                    {% endif %}
+                  </span>
+                  <div class="mini-stars" aria-hidden="true">
+                    {% for i in range(1, 6) %}
+                      <svg viewBox="0 0 24 24" fill="{{ '#f59e0b' if i <= item.rating else '#e2e8f0' }}">
+                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                      </svg>
+                    {% endfor %}
+                  </div>
+                </div>
+              </article>
+            {% endfor %}
+          </div>
+
+          <div class="empty-state hidden" id="no-results">
+            <div class="empty-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </div>
+            <h3>Tidak ada feedback yang cocok</h3>
+            <p>Coba ubah kata kunci pencarian atau pilih filter rating lain.</p>
+          </div>
+        {% else %}
+          <div class="empty-state">
+            <div class="empty-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+              </svg>
+            </div>
+            <h3>Belum ada feedback</h3>
+            <p>Jadilah yang pertama memberikan masukan melalui formulir di samping.</p>
+          </div>
+        {% endif %}
+      </section>
+    </main>
+
+    <footer class="footer">
+      Course Feedback Hub &middot; Masukan mahasiswa membantu meningkatkan kualitas pembelajaran
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const ratingLabels = {
+        "5": "5 · Sangat Baik",
+        "4": "4 · Baik",
+        "3": "3 · Cukup",
+        "2": "2 · Kurang",
+        "1": "1 · Sangat Kurang"
+      };
+
+      const ratingText = document.getElementById("rating-text");
+      const ratingInputs = document.querySelectorAll('input[name="rating"]');
+      ratingInputs.forEach(function (input) {
+        input.addEventListener("change", function () {
+          if (ratingText && ratingLabels[input.value]) {
+            ratingText.textContent = ratingLabels[input.value];
+          }
+        });
+      });
+
+      const form = document.getElementById("feedback-form");
+      const submitBtn = document.getElementById("submit-btn");
+      const submitText = document.getElementById("submit-text");
+      if (form && submitBtn && submitText) {
+        form.addEventListener("submit", function () {
+          submitBtn.disabled = true;
+          submitText.textContent = "Menyimpan...";
+        });
+        window.addEventListener("pageshow", function () {
+          submitBtn.disabled = false;
+          submitText.textContent = "Simpan Feedback";
+        });
+      }
+
+      const searchInput = document.getElementById("search-input");
+      const chips = document.querySelectorAll(".chip[data-filter]");
+      const items = document.querySelectorAll(".feedback-item");
+      const visibleCount = document.getElementById("visible-count");
+      const noResults = document.getElementById("no-results");
+      let activeFilter = "all";
+
+      function applyFilters() {
+        const query = (searchInput ? searchInput.value : "").trim().toLowerCase();
+        let shown = 0;
+
+        items.forEach(function (item) {
+          const rating = parseInt(item.getAttribute("data-rating") || "0", 10);
+          const text = item.getAttribute("data-search") || "";
+          const matchQuery = !query || text.indexOf(query) !== -1;
+          const matchRating =
+            activeFilter === "all" ||
+            (activeFilter === "low" && rating <= 2) ||
+            rating === parseInt(activeFilter, 10);
+
+          if (matchQuery && matchRating) {
+            item.classList.remove("hidden");
+            shown += 1;
+          } else {
+            item.classList.add("hidden");
+          }
+        });
+
+        if (visibleCount) {
+          visibleCount.textContent = String(shown);
+        }
+        if (noResults) {
+          noResults.classList.toggle("hidden", shown > 0);
+        }
+      }
+
+      if (searchInput) {
+        searchInput.addEventListener("input", applyFilters);
+      }
+
+      chips.forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          chips.forEach(function (c) {
+            c.classList.remove("is-active");
+          });
+          chip.classList.add("is-active");
+          activeFilter = chip.getAttribute("data-filter") || "all";
+          applyFilters();
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
